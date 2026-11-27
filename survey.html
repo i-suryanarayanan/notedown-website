@@ -132,9 +132,9 @@
     <span class="en" style="font-size:16px">Notedown survey for parents and teachers</span>
 
     <div class="intro">
-      <p>ഈ സർവേ Notedown എന്ന സ്കൂൾ ഡയറി പദ്ധതിക്ക് വേണ്ടിയുള്ള ഗവേഷണത്തിനാണ്. നിങ്ങളുടെ ഉത്തരങ്ങൾ മറ്റാർക്കും കൈമാറില്ല.</p>
+      <p>ഈ സർവേ Notedown എന്ന വിദ്യാഭ്യാസ പദ്ധതിക്ക് വേണ്ടിയുള്ള ഗവേഷണത്തിനാണ്. നിങ്ങളുടെ ഉത്തരങ്ങൾ മറ്റാർക്കും കൈമാറില്ല.</p>
       <p>പേരും ഫോൺ നമ്പറും നൽകേണ്ടതില്ല. നൽകിയാൽ, പൈലറ്റ് പരീക്ഷണത്തിനായി ബന്ധപ്പെടാൻ മാത്രം ഉപയോഗിക്കും. കുട്ടിയുടെ പേരോ ഫോട്ടോയോ ചോദിക്കില്ല.</p>
-      <span class="en">This survey is research for Notedown, a school diary project. Your answers will not be shared with anyone. Name and phone number are optional and used only to contact you about the pilot. We never ask for your child's name or photo. <a href="privacy.html">Privacy</a></span>
+      <span class="en">This survey is research for Notedown, an education project. Your answers will not be shared with anyone. Name and phone number are optional and used only to contact you about the pilot. We never ask for your child's name or photo. <a href="privacy.html">Privacy</a></span>
       <div class="meta"><span>⏱ ഏകദേശം 7 മിനിറ്റ് · about 7 minutes</span><span><span class="req">*</span> നിർബന്ധം · required</span></div>
     </div>
 
@@ -199,11 +199,8 @@ const PARENTS = [
   { id:"p_comm_rating", type:"scale", ml:"കുട്ടിയുടെ സ്കൂളിൽ നിന്നുള്ള ആശയവിനിമയത്തിൽ നിങ്ങൾ എത്ര തൃപ്തരാണ്?", en:"How satisfied are you with communication from the school?", low:"വളരെ മോശം · Very poor", high:"വളരെ നല്ലത് · Excellent" },
   { id:"p_most_helpful", type:"checkbox", max:3, ml:"ഏതൊക്കെ കാര്യങ്ങൾ നിങ്ങൾക്ക് ഏറ്റവും സഹായകരമാകും?", en:"Which would help you most?",
     options:[["പഠിച്ച കാര്യങ്ങളുടെയും ഹോംവർക്കിന്റെയും ദിവസേനയുള്ള സംഗ്രഹം","Daily summary of studies and homework"],["പഠന ശീലങ്ങളെയും പ്രവർത്തനങ്ങളെയും കുറിച്ചുള്ള ആഴ്ചതോറുമുള്ള റിപ്പോർട്ട്","Weekly report on study habits and activities"],["ഹോംവർക്ക് ചെയ്യാതിരുന്നാൽ അല്ലെങ്കിൽ കുട്ടി വിഷമത്തിലാണെങ്കിൽ അറിയിപ്പ്","Alert when homework is missed or child seems low"],["അധ്യാപകരുമായി എളുപ്പത്തിൽ ചാറ്റ് ചെയ്യാൻ","Easy chat with the teacher"],["വിഷയം തിരിച്ചുള്ള പുരോഗതി","Progress subject by subject"],["സ്കൂൾ കൗൺസിലറുടെ സഹായം","Access to a school counsellor"]] },
-  { id:"p_scan", type:"radio", ml:"കുട്ടി ദിവസവും കടലാസ് ഡയറി എഴുതുകയും, നിങ്ങളോ കുട്ടിയോ ഫോൺ കൊണ്ട് രണ്ട് പേജ് ഏകദേശം ഒരു മിനിറ്റിൽ സ്കാൻ ചെയ്യുകയും ചെയ്താൽ നിങ്ങൾക്ക് എന്ത് തോന്നും?", en:"Your child writes the diary on paper and you or the child scan two pages with a phone in about a minute. How do you feel about that?",
-    options:[["സന്തോഷത്തോടെ ചെയ്യും","Happy to do it"],["എളുപ്പമാണെങ്കിൽ ചെയ്യാം","Maybe, if it is easy"],["സുഖകരമല്ല","Not comfortable"]],
-    follow:{ id:"p_scan_reason", when:"Not comfortable", ml:"കാരണം എന്താണ്?", en:"Why? (optional)" } },
   { id:"p_worries", type:"checkbox", max:2, ml:"കുട്ടിയുടെ സ്കൂൾ വിവരങ്ങൾ കൈകാര്യം ചെയ്യുന്ന ആപ്പിനെക്കുറിച്ച് നിങ്ങളുടെ ആശങ്കകൾ", en:"What worries you about an app that handles your child's school information?",
-    options:[["കുട്ടിയുടെ വിവരങ്ങളുടെ സ്വകാര്യത","Privacy of my child's data"],["സ്ക്രീൻ സമയം കൂടും","More screen time"],["ചെലവ്","Cost"],["ഉപയോഗിക്കാൻ പ്രയാസം","Too complicated"],["കുട്ടിയുടെ കൈയക്ഷരം AI വായിക്കുന്നത്","AI reading my child's handwriting"],["ഒരു ആശങ്കയുമില്ല","Nothing worries me"]] },
+    options:[["കുട്ടിയുടെ വിവരങ്ങളുടെ സ്വകാര്യത","Privacy of my child's data"],["സ്ക്രീൻ സമയം കൂടും","More screen time"],["ചെലവ്","Cost"],["ഉപയോഗിക്കാൻ പ്രയാസം","Too complicated"],["AI ഉപയോഗിക്കുന്നത്","Use of AI"],["ഒരു ആശങ്കയുമില്ല","Nothing worries me"]] },
   { id:"p_who_pays", type:"radio", ml:"ഇത്തരം സേവനത്തിന് ആര് പണം നൽകണം?", en:"Who should pay for a service like this?",
     options:[["സ്കൂൾ","School"],["രക്ഷിതാക്കൾ","Parents"],["സർക്കാർ","Government"],["എല്ലാവരും പങ്കിട്ട്","Shared"]],
     reveals:{ id:"p_fair_amount", when:["Parents","Shared"] } },
@@ -236,10 +233,7 @@ const TEACHERS = [
     options:[["വാട്സ്ആപ്പ്","WhatsApp"],["ഫോൺ വിളി","Phone calls"],["ഡയറിയിലെ കുറിപ്പ്","Diary notes"],["പിടിഎ യോഗം","PTA meetings"]] },
   { id:"t_comm_rating", type:"scale", ml:"ഈ ആശയവിനിമയം എത്രമാത്രം ഫലപ്രദമാണ്?", en:"How well does this communication work?", low:"മോശം · Poor", high:"വളരെ നല്ലത് · Excellent" },
   { id:"t_save_time", type:"checkbox", max:3, ml:"ഏതൊക്കെ കാര്യങ്ങൾ നിങ്ങളുടെ ഏറ്റവും കൂടുതൽ സമയം ലാഭിക്കും?", en:"Which would save you the most time?",
-    options:[["കുട്ടികളുടെ ഡയറികളുടെ ഓട്ടോമാറ്റിക് സംഗ്രഹം","Automatic summary of students' diaries"],["ഹോംവർക്ക് ചെയ്യാത്ത കുട്ടികളുടെ പട്ടിക","List of students missing homework"],["കുട്ടികളോടും രക്ഷിതാക്കളോടും പങ്കിടുന്ന വിഷയ പുരോഗതി റോഡ്മാപ്പ്","Subject progress roadmap for students and parents"],["ക്ലാസ് അറിയിപ്പുകൾ എല്ലാം രക്ഷിതാക്കൾക്ക് ഒരിടത്ത്","All class notices to parents in one place"],["കുട്ടികളുടെ ശീലങ്ങളുടെയും മാനസികാവസ്ഥയുടെയും പ്രവണതകൾ","Trends in student habits and mood"],["കൗൺസിലറിലേക്ക് എളുപ്പത്തിൽ റഫർ ചെയ്യൽ","Easy referral to the counsellor"]] },
-  { id:"t_ai_summary", type:"radio", ml:"കുട്ടികൾ കടലാസ് ഡയറി എഴുതുകയും ദിവസവും ഫോൺ കൊണ്ട് രണ്ട് പേജ് സ്കാൻ ചെയ്യുകയും ചെയ്താൽ, AI അത് വായിച്ച് ഒരു സംഗ്രഹം കാണിച്ചാൽ നിങ്ങൾ അത് ഉപയോഗിക്കുമോ?", en:"Students write a paper diary and scan two pages daily. If AI reads it and shows you a summary, would you use it?",
-    options:[["ഉപയോഗിക്കും","Yes"],["ഒരുപക്ഷേ ഉപയോഗിക്കും","Maybe"],["ഉപയോഗിക്കില്ല","No"]],
-    follow:{ id:"t_ai_condition", when:["Maybe","No"], ml:"ഏത് സൗകര്യം ഉണ്ടെങ്കിൽ നിങ്ങൾ ഉപയോഗിക്കും?", en:"What would make you say yes? (optional)" } },
+    options:[["ഓരോ കുട്ടിയുടെയും ദിവസത്തെക്കുറിച്ചുള്ള ഓട്ടോമാറ്റിക് സംഗ്രഹം","Automatic daily summary for each student"],["ഹോംവർക്ക് ചെയ്യാത്ത കുട്ടികളുടെ പട്ടിക","List of students missing homework"],["കുട്ടികളോടും രക്ഷിതാക്കളോടും പങ്കിടുന്ന വിഷയ പുരോഗതി റോഡ്മാപ്പ്","Subject progress roadmap for students and parents"],["ക്ലാസ് അറിയിപ്പുകൾ എല്ലാം രക്ഷിതാക്കൾക്ക് ഒരിടത്ത്","All class notices to parents in one place"],["കുട്ടികളുടെ ശീലങ്ങളുടെയും മാനസികാവസ്ഥയുടെയും പ്രവണതകൾ","Trends in student habits and mood"],["കൗൺസിലറിലേക്ക് എളുപ്പത്തിൽ റഫർ ചെയ്യൽ","Easy referral to the counsellor"]] },
   { id:"t_concerns", type:"checkbox", max:2, ml:"സ്കൂൾ ജോലികൾക്ക് ഒരു ആപ്പ് ഉപയോഗിക്കുന്നതിനെക്കുറിച്ചുള്ള നിങ്ങളുടെ ആശങ്കകൾ", en:"What concerns you about using an app for school work?",
     options:[["എനിക്ക് ജോലി കൂടും","More work for me"],["വിദ്യാർത്ഥികളുടെ വിവരങ്ങളുടെ സ്വകാര്യത","Student data privacy"],["AI-യുടെ തെറ്റുകൾ","AI mistakes"],["രക്ഷിതാക്കളുടെ പ്രതികരണം","Parents' reaction"],["സ്കൂളിന്റെ അനുമതി","School permission"],["ക്ലാസ്സിൽ ഫോൺ ഉപയോഗം","Phones in class"],["ഒരു ആശങ്കയുമില്ല","Nothing concerns me"]] },
   { id:"t_training", type:"radio", ml:"നിങ്ങൾക്ക് ഏതുതരം പരിശീലനം വേണ്ടിവരും?", en:"What training would you need?",
