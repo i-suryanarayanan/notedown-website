@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notedown Survey | നോട്ട്ഡൗൺ സർവേ</title>
+<meta name="description" content="A 7-minute survey for parents and teachers to help shape Notedown.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f2a4a'/><path d='M28 72V28l44 44V28' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1QJ7C6E0PV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1QJ7C6E0PV');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #0f2a4a; --blue: #2356d4; --blue-dark: #1a44ad;
+    --tint: #eef3fb; --line: #dbe4f1; --text: #1c2533; --muted: #5b6678;
+    --err: #c0392b;
+    --font: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 17px/1.6 var(--font); color: var(--text); background: var(--tint); }
+  a { color: var(--blue); }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 20px; }
+  .logo svg { width: 30px; height: 30px; }
+  .back { font-size: 15px; font-weight: 600; text-decoration: none; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 36px 20px 80px; }
+  h1 { color: var(--navy); font-size: clamp(28px, 5vw, 38px); line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .en { display: block; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1.45; margin-top: 2px; }
+  .intro { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin: 20px 0 24px; }
+  .intro p { margin: 0 0 8px; }
+  .intro .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+  .q { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 14px; }
+  .q.invalid { border-color: var(--err); box-shadow: 0 0 0 3px rgba(192,57,43,.1); }
+  .q-title { font-weight: 600; color: var(--navy); margin: 0 0 4px; font-size: 17px; }
+  .q-num { color: var(--blue); margin-right: 6px; }
+  .req { color: var(--err); }
+  .hint { display: inline-block; font-size: 13px; font-weight: 600; color: var(--blue); background: var(--tint); border-radius: 999px; padding: 2px 10px; margin-top: 8px; }
+  .opts { display: grid; gap: 8px; margin-top: 14px; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .opt label {
+    display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+    padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff;
+    transition: border-color .12s, background .12s;
+  }
+  .opt label::before {
+    content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px;
+    border: 2px solid #9aa8bd; border-radius: 50%; background: #fff;
+  }
+  .opt input[type=checkbox] + label::before { border-radius: 5px; }
+  .opt input:checked + label { border-color: var(--blue); background: #f4f7fe; }
+  .opt input:checked + label::before { border-color: var(--blue); background: var(--blue); box-shadow: inset 0 0 0 3px #fff; }
+  .opt input[type=checkbox]:checked + label::before { box-shadow: none; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .opt input:focus-visible + label { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .opt input:disabled + label { opacity: .45; cursor: not-allowed; }
+  .opt .t { line-height: 1.45; }
+  .opt .t .en { font-size: 13px; }
+
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+  .scale .opt label { justify-content: center; font-weight: 700; padding: 12px 0; }
+  .scale .opt label::before { display: none; }
+  .scale-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  input.txt, textarea.txt {
+    width: 100%; margin-top: 12px; font: 400 16px/1.4 var(--font); color: var(--text);
+    padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff;
+  }
+  textarea.txt { min-height: 80px; resize: vertical; }
+  .txt:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(35,86,212,.15); }
+  .follow { display: none; }
+  .follow.show { display: block; }
+  .err { display: none; color: var(--err); font-size: 14px; font-weight: 600; margin-top: 10px; }
+  .q.invalid .err { display: block; }
+
+  .section-label { margin: 30px 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .hidden { display: none; }
+
+  .progress { position: sticky; top: 0; z-index: 5; background: var(--tint); padding: 10px 0; }
+  .progress-track { height: 6px; background: #d6e0ef; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    height: 54px; padding: 0 24px; font: 700 17px/1 var(--font); color: #fff; background: var(--blue);
+    border: 0; border-radius: 12px; cursor: pointer; margin-top: 10px;
+  }
+  .btn:hover { background: var(--blue-dark); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .submit-note { text-align: center; font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .form-error { display: none; color: var(--err); font-weight: 600; text-align: center; margin-top: 12px; }
+
+  .done { display: none; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 48px 24px; }
+  .done svg { width: 64px; height: 64px; color: #1b7a43; }
+  .done h2 { color: var(--navy); margin: 12px 0 6px; }
+  .done a { display: inline-block; margin-top: 18px; font-weight: 600; }
+
+  @media (max-width: 520px) {
+    .q { padding: 18px 16px; }
+    .scale { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="/" aria-label="Notedown home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f2a4a"/><path d="M9.5 23V9.5L22.5 22.5V9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      notedown
+    </a>
+    <a class="back" href="/">← notedown.in</a>
+  </div>
+</header>
+
+<main>
+  <div id="survey-wrap">
+    <h1>നോട്ട്ഡൗൺ സർവേ</h1>
+    <span class="en" style="font-size:16px">Notedown survey for parents and teachers</span>
+
+    <div class="intro">
+      <p>ഈ സർവേ Notedown എന്ന സ്കൂൾ ഡയറി പദ്ധതിക്ക് വേണ്ടിയുള്ള ഗവേഷണത്തിനാണ്. നിങ്ങളുടെ ഉത്തരങ്ങൾ മറ്റാർക്കും കൈമാറില്ല.</p>
+      <p>പേരും ഫോൺ നമ്പറും നൽകേണ്ടതില്ല. നൽകിയാൽ, പൈലറ്റ് പരീക്ഷണത്തിനായി ബന്ധപ്പെടാൻ മാത്രം ഉപയോഗിക്കും. കുട്ടിയുടെ പേരോ ഫോട്ടോയോ ചോദിക്കില്ല.</p>
+      <span class="en">This survey is research for Notedown, a school diary project. Your answers will not be shared with anyone. Name and phone number are optional and used only to contact you about the pilot. We never ask for your child's name or photo. <a href="privacy.html">Privacy</a></span>
+      <div class="meta"><span>⏱ ഏകദേശം 7 മിനിറ്റ് · about 7 minutes</span><span><span class="req">*</span> നിർബന്ധം · required</span></div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><div class="progress-track"><div class="progress-fill" id="bar"></div></div></div>
+
+    <form id="survey" novalidate>
+      <input type="text" name="website_url" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div id="common"></div>
+      <div id="parents" class="hidden"><p class="section-label">രക്ഷിതാക്കൾ · Parents</p></div>
+      <div id="teachers" class="hidden"><p class="section-label">അധ്യാപകർ · Teachers</p></div>
+      <div id="ending" class="hidden"></div>
+      <div id="submit-area" class="hidden">
+        <button class="btn" type="submit" id="submit-btn">സമർപ്പിക്കുക · Submit</button>
+        <p class="form-error" id="form-error"></p>
+        <p class="submit-note">ഒരിക്കൽ മാത്രം സമർപ്പിക്കുക · Please submit only once</p>
+      </div>
+    </form>
+  </div>
+
+  <div class="done" id="done" role="status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+    <h2>നന്ദി! നിങ്ങളുടെ ഉത്തരങ്ങൾ ലഭിച്ചു.</h2>
+    <span class="en">Thank you! Your answers have been received.</span>
+    <a href="/">notedown.in ലേക്ക് മടങ്ങുക · Back to notedown.in</a>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES
+   (it looks like https://script.google.com/macros/s/AKfy.../exec)
+   ============================================================ */
+const ENDPOINT = "PASTE_WEB_APP_URL_HERE";
+
+/* Each option is [Malayalam, English]. The English text is what gets saved to the sheet. */
+const CLASSES = [["1–4","1–4"],["5–7","5–7"],["8–10","8–10"],["11–12","11–12"]];
+const SCHOOL = [["സർക്കാർ","Government"],["എയ്ഡഡ്","Aided"],["അൺഎയ്ഡഡ് (സ്വകാര്യ)","Unaided (private)"]];
+const SYLLABUS = [["സംസ്ഥാന സിലബസ്","State syllabus"],["CBSE","CBSE"],["ICSE","ICSE"],["മറ്റുള്ളവ","Other"]];
+
+const COMMON = [
+  { id:"name", type:"text", ml:"നിങ്ങളുടെ പേര്", en:"Your name (optional)", optional:true, nonum:true },
+  { id:"respondent", type:"radio", ml:"നിങ്ങൾ ആരാണ്?", en:"Who are you?", nonum:true,
+    options:[["രക്ഷിതാവ്","Parent"],["അധ്യാപകൻ / അധ്യാപിക","Teacher"]] }
+];
+
+const PARENTS = [
+  { id:"p_class", type:"radio", ml:"നിങ്ങളുടെ കുട്ടി ഏത് ക്ലാസ്സിൽ പഠിക്കുന്നു? (ഒന്നിലധികം കുട്ടികളുണ്ടെങ്കിൽ മൂത്ത കുട്ടിയുടെ ക്ലാസ്സ്)", en:"Your child's class (more than one child: answer for the oldest)", options:CLASSES },
+  { id:"p_school_type", type:"radio", ml:"സ്കൂൾ ഏത് തരം?", en:"School type", options:SCHOOL },
+  { id:"p_syllabus", type:"radio", ml:"സ്കൂളിലെ സിലബസ്", en:"School syllabus", options:SYLLABUS },
+  { id:"p_smartphone", type:"radio", ml:"നിങ്ങൾക്ക് സ്മാർട്ട്ഫോൺ ഉണ്ടോ?", en:"Do you use a smartphone?",
+    options:[["സ്വന്തമായി ഉണ്ട്","Yes, my own"],["വീട്ടിൽ എല്ലാവരും പങ്കിട്ട് ഉപയോഗിക്കുന്നു","Shared with family"],["ഇല്ല","No"]] },
+  { id:"p_how_know", type:"checkbox", ml:"സ്കൂളിൽ കുട്ടി എന്ത് പഠിച്ചു, എന്ത് ഹോംവർക്ക് ഉണ്ട് എന്ന് നിങ്ങൾ എങ്ങനെ അറിയുന്നു?", en:"How do you find out what your child studied or the homework? (tick all)",
+    options:[["കുട്ടിയോട് ചോദിക്കും","Ask the child"],["സ്കൂൾ ഡയറി","School diary"],["വാട്സ്ആപ്പ് ഗ്രൂപ്പ്","WhatsApp group"],["അധ്യാപകരെ വിളിക്കും അല്ലെങ്കിൽ സന്ദേശം അയയ്ക്കും","Call or message the teacher"],["പിടിഎ യോഗം","PTA meeting"],["മിക്കവാറും അറിയില്ല","I mostly don't know"]] },
+  { id:"p_check_diary", type:"radio", ml:"കുട്ടിയുടെ ഡയറി / നോട്ട്ബുക്ക് എത്ര തവണ പരിശോധിക്കും?", en:"How often do you check your child's diary or notebooks?",
+    options:[["എല്ലാ ദിവസവും","Daily"],["ആഴ്ചയിൽ കുറച്ച് തവണ","A few times a week"],["ആഴ്ചയിൽ ഒരിക്കൽ","Weekly"],["അപൂർവമായി","Rarely"],["ഒരിക്കലുമില്ല","Never"]] },
+  { id:"p_problems", type:"checkbox", max:3, ml:"രക്ഷിതാവ് എന്ന നിലയിൽ നിങ്ങളുടെ ഏറ്റവും വലിയ പ്രശ്നങ്ങൾ", en:"Your biggest problems as a parent",
+    options:[["ഹോംവർക്ക്, പരീക്ഷാ തീയതികൾ അറിയാതെ പോകുന്നു","Missing homework or test dates"],["സ്കൂൾ അറിയിപ്പുകൾ നഷ്ടപ്പെടുന്നു","Missing school notices"],["കുട്ടി സ്കൂളിലെ കാര്യങ്ങൾ പറയുന്നില്ല","Child does not share about school"],["മാനസിക സമ്മർദ്ദം അല്ലെങ്കിൽ വിഷമം","Stress or low mood"],["മൊബൈൽ, സ്ക്രീൻ സമയം","Mobile or screen time"],["പഠന ശീലവും സമയക്രമവും","Study habits and time management"],["ചില വിഷയങ്ങളിൽ പിന്നോക്കം","Weak in some subjects"],["കൂട്ടുകാരുമായുള്ള പ്രശ്നങ്ങൾ, കളിയാക്കൽ / ഉപദ്രവം","Friend problems or bullying"],["അധ്യാപകരെ കാണാൻ ബുദ്ധിമുട്ട്","Hard to meet teachers"],["ജോലി കാരണം സമയമില്ല","No time because of work"]] },
+  { id:"p_emotion", type:"radio", ml:"സ്കൂൾ ദിവസങ്ങളിൽ കുട്ടിയുടെ മാനസികാവസ്ഥ നിങ്ങൾക്ക് എത്രമാത്രം അറിയാം?", en:"How well do you know your child's emotional state during the school week?",
+    options:[["നന്നായി അറിയാം","Very well"],["ഒരു പരിധിവരെ അറിയാം","Fairly well"],["അധികം അറിയില്ല","Not much"],["ഏറെക്കുറെ അറിയില്ല","Hardly at all"]] },
+  { id:"p_how_soon", type:"radio", ml:"സ്കൂളിൽ കുട്ടിക്ക് ബുദ്ധിമുട്ട് തുടങ്ങിയാൽ നിങ്ങൾ എത്ര വേഗം അറിയും?", en:"If your child started struggling at school, how soon would you find out?",
+    options:[["അതേ ദിവസം","The same day"],["ഒരാഴ്ചയ്ക്കുള്ളിൽ","Within a week"],["മാർക്ക് കുറയുമ്പോൾ മാത്രം","Only when marks drop"],["സ്കൂൾ അറിയിക്കുമ്പോൾ മാത്രം","Only when the school tells me"],["ഉറപ്പില്ല","Not sure"]] },
+  { id:"p_comm_rating", type:"scale", ml:"കുട്ടിയുടെ സ്കൂളിൽ നിന്നുള്ള ആശയവിനിമയത്തിൽ നിങ്ങൾ എത്ര തൃപ്തരാണ്?", en:"How satisfied are you with communication from the school?", low:"വളരെ മോശം · Very poor", high:"വളരെ നല്ലത് · Excellent" },
+  { id:"p_most_helpful", type:"checkbox", max:3, ml:"ഏതൊക്കെ കാര്യങ്ങൾ നിങ്ങൾക്ക് ഏറ്റവും സഹായകരമാകും?", en:"Which would help you most?",
+    options:[["പഠിച്ച കാര്യങ്ങളുടെയും ഹോംവർക്കിന്റെയും ദിവസേനയുള്ള സംഗ്രഹം","Daily summary of studies and homework"],["പഠന ശീലങ്ങളെയും പ്രവർത്തനങ്ങളെയും കുറിച്ചുള്ള ആഴ്ചതോറുമുള്ള റിപ്പോർട്ട്","Weekly report on study habits and activities"],["ഹോംവർക്ക് ചെയ്യാതിരുന്നാൽ അല്ലെങ്കിൽ കുട്ടി വിഷമത്തിലാണെങ്കിൽ അറിയിപ്പ്","Alert when homework is missed or child seems low"],["അധ്യാപകരുമായി എളുപ്പത്തിൽ ചാറ്റ് ചെയ്യാൻ","Easy chat with the teacher"],["വിഷയം തിരിച്ചുള്ള പുരോഗതി","Progress subject by subject"],["സ്കൂൾ കൗൺസിലറുടെ സഹായം","Access to a school counsellor"]] },
+  { id:"p_scan", type:"radio", ml:"കുട്ടി ദിവസവും കടലാസ് ഡയറി എഴുതുകയും, നിങ്ങളോ കുട്ടിയോ ഫോൺ കൊണ്ട് രണ്ട് പേജ് ഏകദേശം ഒരു മിനിറ്റിൽ സ്കാൻ ചെയ്യുകയും ചെയ്താൽ നിങ്ങൾക്ക് എന്ത് തോന്നും?", en:"Your child writes the diary on paper and you or the child scan two pages with a phone in about a minute. How do you feel about that?",
+    options:[["സന്തോഷത്തോടെ ചെയ്യും","Happy to do it"],["എളുപ്പമാണെങ്കിൽ ചെയ്യാം","Maybe, if it is easy"],["സുഖകരമല്ല","Not comfortable"]],
+    follow:{ id:"p_scan_reason", when:"Not comfortable", ml:"കാരണം എന്താണ്?", en:"Why? (optional)" } },
+  { id:"p_worries", type:"checkbox", max:2, ml:"കുട്ടിയുടെ സ്കൂൾ വിവരങ്ങൾ കൈകാര്യം ചെയ്യുന്ന ആപ്പിനെക്കുറിച്ച് നിങ്ങളുടെ ആശങ്കകൾ", en:"What worries you about an app that handles your child's school information?",
+    options:[["കുട്ടിയുടെ വിവരങ്ങളുടെ സ്വകാര്യത","Privacy of my child's data"],["സ്ക്രീൻ സമയം കൂടും","More screen time"],["ചെലവ്","Cost"],["ഉപയോഗിക്കാൻ പ്രയാസം","Too complicated"],["കുട്ടിയുടെ കൈയക്ഷരം AI വായിക്കുന്നത്","AI reading my child's handwriting"],["ഒരു ആശങ്കയുമില്ല","Nothing worries me"]] },
+  { id:"p_who_pays", type:"radio", ml:"ഇത്തരം സേവനത്തിന് ആര് പണം നൽകണം?", en:"Who should pay for a service like this?",
+    options:[["സ്കൂൾ","School"],["രക്ഷിതാക്കൾ","Parents"],["സർക്കാർ","Government"],["എല്ലാവരും പങ്കിട്ട്","Shared"]],
+    reveals:{ id:"p_fair_amount", when:["Parents","Shared"] } },
+  { id:"p_fair_amount", type:"radio", conditional:true, ml:"രക്ഷിതാക്കളാണ് നൽകുന്നതെങ്കിൽ ന്യായമായ പ്രതിമാസ തുക എത്ര?", en:"If parents pay, what is a fair monthly amount?",
+    options:[["₹50 വരെ","Up to ₹50"],["₹50–100","₹50–100"],["₹100–200","₹100–200"],["₹200-ന് മുകളിൽ","Above ₹200"],["ഒന്നും നൽകില്ല","Nothing"]] },
+  { id:"p_wish", type:"textarea", optional:true, ml:"കുട്ടിയുടെ സ്കൂൾ ദിവസത്തെക്കുറിച്ച് നിങ്ങൾക്ക് അറിയാൻ ആഗ്രഹമുള്ള ഒരു കാര്യം ഒരു വരിയിൽ എഴുതുക", en:"In one line: what do you wish you knew about your child's school day?" },
+  { id:"p_phone", type:"tel", optional:true, ml:"പൈലറ്റ് പരീക്ഷണത്തിൽ സഹായിക്കാൻ താൽപര്യമുണ്ടെങ്കിൽ ഫോൺ നമ്പർ എഴുതുക", en:"Happy to help test a pilot? Write your phone number (optional)" }
+];
+
+const TEACHERS = [
+  { id:"t_role", type:"radio", ml:"നിങ്ങളുടെ ചുമതല", en:"Your role",
+    options:[["ക്ലാസ് ടീച്ചർ","Class teacher"],["വിഷയ അധ്യാപകൻ / അധ്യാപിക","Subject teacher"],["കൗൺസിലർ","Counsellor"],["പ്രധാനാധ്യാപകൻ / പ്രിൻസിപ്പൽ","Headmaster or principal"],["മറ്റുള്ളവ","Other"]],
+    follow:{ id:"t_role_other", when:"Other", ml:"ചുമതല എഴുതുക", en:"Please write your role" } },
+  { id:"t_classes", type:"checkbox", ml:"നിങ്ങൾ പഠിപ്പിക്കുന്ന ക്ലാസ്സുകൾ", en:"Classes you teach (tick all)", options:CLASSES },
+  { id:"t_school_type", type:"radio", ml:"സ്കൂൾ ഏത് തരം?", en:"School type", options:SCHOOL },
+  { id:"t_syllabus", type:"radio", ml:"സ്കൂളിലെ സിലബസ്", en:"School syllabus", options:SYLLABUS },
+  { id:"t_experience", type:"radio", ml:"അധ്യാപന പരിചയം", en:"Years of teaching",
+    options:[["0–5 വർഷം","0–5 years"],["6–15 വർഷം","6–15 years"],["16 വർഷത്തിനു മുകളിൽ","16+ years"]] },
+  { id:"t_problems", type:"checkbox", max:3, ml:"നിങ്ങളുടെ ദൈനംദിന ജോലിയിലെ ഏറ്റവും വലിയ പ്രശ്നങ്ങൾ", en:"Your biggest daily problems",
+    options:[["പേപ്പർ ജോലികളും രേഖകളും","Paperwork and records"],["ഡയറിയും നോട്ട്ബുക്കും പരിശോധിക്കൽ","Checking diaries and notebooks"],["രക്ഷിതാക്കൾ പ്രതികരിക്കുന്നില്ല","Parents not responding"],["കുട്ടികൾ ഹോംവർക്ക് ചെയ്യുന്നില്ല","Students not doing homework"],["ഓരോ കുട്ടിക്കും ശ്രദ്ധ നൽകാൻ സമയമില്ല","No time for individual attention"],["ബുദ്ധിമുട്ടുന്ന കുട്ടികളെ നേരത്തേ തിരിച്ചറിയൽ","Spotting struggling students early"],["ക്ലാസ് അച്ചടക്കം","Classroom discipline"],["സിലബസ് സമയത്ത് തീർക്കൽ","Finishing the syllabus on time"],["രക്ഷിതാക്കൾക്ക് അറിയിപ്പ് അയയ്ക്കൽ","Sending notices to parents"],["സ്കൂളിനോ സർക്കാരിനോ വേണ്ടിയുള്ള റിപ്പോർട്ടുകളും ഡാറ്റാ എൻട്രിയും","Reports and data entry"]] },
+  { id:"t_admin_hours", type:"radio", ml:"രേഖകൾക്കും ഓഫീസ് ജോലികൾക്കുമായി ആഴ്ചയിൽ എത്ര മണിക്കൂർ ചെലവഴിക്കുന്നു?", en:"Hours per week on records and admin work",
+    options:[["2 മണിക്കൂറിൽ താഴെ","Under 2"],["2–5 മണിക്കൂർ","2–5"],["5–10 മണിക്കൂർ","5–10"],["10 മണിക്കൂറിൽ കൂടുതൽ","More than 10"]] },
+  { id:"t_how_find", type:"checkbox", ml:"ഒരു കുട്ടി മാനസികമായോ സാമൂഹികമായോ ബുദ്ധിമുട്ടുന്നത് നിങ്ങൾ എങ്ങനെ അറിയുന്നു?", en:"How do you find out a student is struggling emotionally or socially? (tick all)",
+    options:[["ക്ലാസ്സിൽ ശ്രദ്ധിച്ചറിയും","I notice it in class"],["കുട്ടി തന്നെ പറയും","The student tells me"],["രക്ഷിതാവ് അറിയിക്കും","A parent tells me"],["കൗൺസിലർ അറിയിക്കും","The counsellor tells me"],["മാർക്ക് കുറയുമ്പോൾ","Marks drop"],["സാധാരണയായി വൈകിയാണ് അറിയുന്നത്","Usually I find out late"]] },
+  { id:"t_unfollowed", type:"radio", ml:"നിങ്ങളുടെ ക്ലാസ്സിൽ സമ്മർദ്ദത്തിന്റെയോ ഉൾവലിയലിന്റെയോ ലക്ഷണങ്ങൾ കാണിക്കുകയും, എന്നാൽ ശരിയായി പിന്തുടരാൻ കഴിയാതെ പോവുകയും ചെയ്ത കുട്ടികൾ എത്രയുണ്ട്?", en:"How many students showed signs of stress or withdrawal that you could not follow up properly?",
+    options:[["ആരുമില്ല","None"],["1–2","1–2"],["3–5","3–5"],["6 അല്ലെങ്കിൽ കൂടുതൽ","6 or more"]] },
+  { id:"t_syllabus_tracking", type:"radio", ml:"സിലബസ് പുരോഗതി ഇപ്പോൾ എങ്ങനെ രേഖപ്പെടുത്തുന്നു?", en:"How do you track syllabus progress today?",
+    options:[["ലെസൺ പ്ലാൻ അല്ലെങ്കിൽ രജിസ്റ്റർ","Lesson plan or register"],["ഔപചാരികമായി ഇല്ല","Not formally"],["സ്പ്രെഡ്ഷീറ്റ് അല്ലെങ്കിൽ ആപ്പ്","Spreadsheet or app"],["സ്കൂൾ രേഖപ്പെടുത്തുന്നു","The school tracks it"]] },
+  { id:"t_reach_parents", type:"checkbox", ml:"രക്ഷിതാക്കളെ നിങ്ങൾ എങ്ങനെ ബന്ധപ്പെടുന്നു?", en:"How do you reach parents? (tick all)",
+    options:[["വാട്സ്ആപ്പ്","WhatsApp"],["ഫോൺ വിളി","Phone calls"],["ഡയറിയിലെ കുറിപ്പ്","Diary notes"],["പിടിഎ യോഗം","PTA meetings"]] },
+  { id:"t_comm_rating", type:"scale", ml:"ഈ ആശയവിനിമയം എത്രമാത്രം ഫലപ്രദമാണ്?", en:"How well does this communication work?", low:"മോശം · Poor", high:"വളരെ നല്ലത് · Excellent" },
+  { id:"t_save_time", type:"checkbox", max:3, ml:"ഏതൊക്കെ കാര്യങ്ങൾ നിങ്ങളുടെ ഏറ്റവും കൂടുതൽ സമയം ലാഭിക്കും?", en:"Which would save you the most time?",
+    options:[["കുട്ടികളുടെ ഡയറികളുടെ ഓട്ടോമാറ്റിക് സംഗ്രഹം","Automatic summary of students' diaries"],["ഹോംവർക്ക് ചെയ്യാത്ത കുട്ടികളുടെ പട്ടിക","List of students missing homework"],["കുട്ടികളോടും രക്ഷിതാക്കളോടും പങ്കിടുന്ന വിഷയ പുരോഗതി റോഡ്മാപ്പ്","Subject progress roadmap for students and parents"],["ക്ലാസ് അറിയിപ്പുകൾ എല്ലാം രക്ഷിതാക്കൾക്ക് ഒരിടത്ത്","All class notices to parents in one place"],["കുട്ടികളുടെ ശീലങ്ങളുടെയും മാനസികാവസ്ഥയുടെയും പ്രവണതകൾ","Trends in student habits and mood"],["കൗൺസിലറിലേക്ക് എളുപ്പത്തിൽ റഫർ ചെയ്യൽ","Easy referral to the counsellor"]] },
+  { id:"t_ai_summary", type:"radio", ml:"കുട്ടികൾ കടലാസ് ഡയറി എഴുതുകയും ദിവസവും ഫോൺ കൊണ്ട് രണ്ട് പേജ് സ്കാൻ ചെയ്യുകയും ചെയ്താൽ, AI അത് വായിച്ച് ഒരു സംഗ്രഹം കാണിച്ചാൽ നിങ്ങൾ അത് ഉപയോഗിക്കുമോ?", en:"Students write a paper diary and scan two pages daily. If AI reads it and shows you a summary, would you use it?",
+    options:[["ഉപയോഗിക്കും","Yes"],["ഒരുപക്ഷേ ഉപയോഗിക്കും","Maybe"],["ഉപയോഗിക്കില്ല","No"]],
+    follow:{ id:"t_ai_condition", when:["Maybe","No"], ml:"ഏത് സൗകര്യം ഉണ്ടെങ്കിൽ നിങ്ങൾ ഉപയോഗിക്കും?", en:"What would make you say yes? (optional)" } },
+  { id:"t_concerns", type:"checkbox", max:2, ml:"സ്കൂൾ ജോലികൾക്ക് ഒരു ആപ്പ് ഉപയോഗിക്കുന്നതിനെക്കുറിച്ചുള്ള നിങ്ങളുടെ ആശങ്കകൾ", en:"What concerns you about using an app for school work?",
+    options:[["എനിക്ക് ജോലി കൂടും","More work for me"],["വിദ്യാർത്ഥികളുടെ വിവരങ്ങളുടെ സ്വകാര്യത","Student data privacy"],["AI-യുടെ തെറ്റുകൾ","AI mistakes"],["രക്ഷിതാക്കളുടെ പ്രതികരണം","Parents' reaction"],["സ്കൂളിന്റെ അനുമതി","School permission"],["ക്ലാസ്സിൽ ഫോൺ ഉപയോഗം","Phones in class"],["ഒരു ആശങ്കയുമില്ല","Nothing concerns me"]] },
+  { id:"t_training", type:"radio", ml:"നിങ്ങൾക്ക് ഏതുതരം പരിശീലനം വേണ്ടിവരും?", en:"What training would you need?",
+    options:[["30 മിനിറ്റ് ഡെമോ","30-minute demo"],["മലയാളത്തിലുള്ള വീഡിയോ","Malayalam video"],["അച്ചടിച്ച ഗൈഡ്","Printed guide"],["സ്കൂളിൽ നേരിട്ടുള്ള സഹായം","In-person help at school"],["ആവശ്യമില്ല","None"]] },
+  { id:"t_wish", type:"textarea", optional:true, ml:"നിങ്ങളുടെ ദൈനംദിന ജോലിയിൽ കൂടുതൽ എളുപ്പമാകണമെന്ന് ആഗ്രഹിക്കുന്ന ഒരു കാര്യം ഒരു വരിയിൽ എഴുതുക", en:"In one line: one thing about your daily work you wish was easier" },
+  { id:"t_phone", type:"tel", optional:true, ml:"പൈലറ്റ് പരീക്ഷണത്തിൽ നിങ്ങളുടെ സ്കൂളിൽ സഹായിക്കാൻ താൽപര്യമുണ്ടെങ്കിൽ ഫോൺ നമ്പർ എഴുതുക", en:"Would you help test a pilot in your school? Write your phone number (optional)" }
+];
+
+const ENDING = [
+  { id:"source", type:"radio", nonum:true, ml:"ഈ സർവേയെക്കുറിച്ച് എവിടെ നിന്ന് അറിഞ്ഞു?", en:"Where did you get this survey?",
+    options:[["സ്കൂൾ","School"],["പരിപാടി / ഇവന്റ്","Event"],["വെബ്സൈറ്റ്","Website"],["വാട്സ്ആപ്പ്","WhatsApp"],["മറ്റുള്ളവ","Other"]] }
+];
+
+/* ---------- rendering ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const asList = w => Array.isArray(w) ? w : [w];
+
+function renderQ(q, n) {
+  const box = document.createElement("div");
+  box.className = "q" + (q.conditional ? " follow" : "");
+  box.id = "q-" + q.id;
+  box.dataset.qid = q.id;
+  const num = q.nonum ? "" : `<span class="q-num">${n}.</span>`;
+  const star = q.optional ? "" : ' <span class="req" aria-hidden="true">*</span>';
+  const hint = q.max ? `<span class="hint">പരമാവധി ${q.max} · choose up to ${q.max}</span>` : "";
+  let body = "";
+  if (q.type === "radio" || q.type === "checkbox") {
+    body = `<div class="opts" role="${q.type === "radio" ? "radiogroup" : "group"}" aria-labelledby="t-${q.id}">` +
+      q.options.map(([ml, en], i) => {
+        const id = `${q.id}-${i}`;
+        const showEn = ml !== en;
+        return `<div class="opt"><input type="${q.type}" id="${id}" name="${q.id}" value="${esc(en)}"><label for="${id}"><span class="t">${esc(ml)}${showEn ? `<span class="en">${esc(en)}</span>` : ""}</span></label></div>`;
+      }).join("") + `</div>`;
+  } else if (q.type === "scale") {
+    body = `<div class="scale opts" role="radiogroup" aria-labelledby="t-${q.id}">` +
+      [1,2,3,4,5].map(v => `<div class="opt"><input type="radio" id="${q.id}-${v}" name="${q.id}" value="${v}"><label for="${q.id}-${v}">${v}</label></div>`).join("") +
+      `</div><div class="scale-ends"><span>1 = ${esc(q.low)}</span><span>5 = ${esc(q.high)}</span></div>`;
+  } else if (q.type === "textarea") {
+    body = `<textarea class="txt" name="${q.id}" id="${q.id}" maxlength="500"></textarea>`;
+  } else {
+    const t = q.type === "tel" ? `type="tel" inputmode="tel" autocomplete="tel" maxlength="15"` : `type="text" autocomplete="name" maxlength="80"`;
+    body = `<input class="txt" ${t} name="${q.id}" id="${q.id}">`;
+  }
+  if (q.follow) {
+    body += `<div class="follow" id="f-${q.follow.id}" data-when="${esc(asList(q.follow.when).join("|"))}">
+      <label class="en" for="${q.follow.id}" style="margin-top:12px;color:var(--navy);font-weight:600;font-size:15px">${esc(q.follow.ml)} · ${esc(q.follow.en)}</label>
+      <input class="txt" type="text" name="${q.follow.id}" id="${q.follow.id}" maxlength="300"></div>`;
+  }
+  box.innerHTML = `<p class="q-title" id="t-${q.id}">${num}${esc(q.ml)}${star}</p><span class="en">${esc(q.en)}</span>${hint}${body}<p class="err">ദയവായി ഉത്തരം നൽകുക · Please answer this question</p>`;
+  return box;
+}
+
+function renderSet(list, el) {
+  let n = 0;
+  list.forEach(q => { if (!q.nonum) n++; el.appendChild(renderQ(q, n)); });
+}
+renderSet(COMMON, document.getElementById("common"));
+renderSet(PARENTS, document.getElementById("parents"));
+renderSet(TEACHERS, document.getElementById("teachers"));
+renderSet(ENDING, document.getElementById("ending"));
+
+const form = document.getElementById("survey");
+const all = [...COMMON, ...PARENTS, ...TEACHERS, ...ENDING];
+const byId = Object.fromEntries(all.map(q => [q.id, q]));
+
+function value(id) {
+  const q = byId[id];
+  if (q && q.type === "checkbox") return [...form.querySelectorAll(`input[name="${id}"]:checked`)].map(i => i.value);
+  const checked = form.querySelector(`input[name="${id}"]:checked`);
+  if (checked) return checked.value;
+  const f = form.elements[id];
+  return f && f.value !== undefined ? f.value.trim() : "";
+}
+function role() { return value("respondent"); }
+function activeQuestions() {
+  const r = role();
+  if (!r) return COMMON;
+  const set = r === "Parent" ? PARENTS : TEACHERS;
+  return [...COMMON, ...set.filter(q => !q.conditional || isRevealed(q.id)), ...ENDING];
+}
+function isRevealed(id) {
+  const parent = PARENTS.find(q => q.reveals && q.reveals.id === id);
+  return parent ? parent.reveals.when.includes(value(parent.id)) : true;
+}
+
+function update(e) {
+  const r = role();
+  document.getElementById("parents").classList.toggle("hidden", r !== "Parent");
+  document.getElementById("teachers").classList.toggle("hidden", r !== "Teacher");
+  ["ending", "submit-area"].forEach(id => document.getElementById(id).classList.toggle("hidden", !r));
+
+  // conditional questions
+  PARENTS.filter(q => q.reveals).forEach(q => {
+    document.getElementById("q-" + q.reveals.id).classList.toggle("show", isRevealed(q.reveals.id));
+  });
+  // follow-up text boxes
+  form.querySelectorAll(".follow[data-when]").forEach(f => {
+    const qid = f.closest(".q").dataset.qid;
+    f.classList.toggle("show", f.dataset.when.split("|").includes(value(qid)));
+  });
+  // "choose up to N" limits
+  all.filter(q => q.max).forEach(q => {
+    const boxes = [...form.querySelectorAll(`input[name="${q.id}"]`)];
+    const full = boxes.filter(b => b.checked).length >= q.max;
+    boxes.forEach(b => { if (!b.checked) b.disabled = full; });
+  });
+  // clear error once answered
+  if (e && e.target.name) {
+    const card = e.target.closest(".q");
+    if (card && answered(card.dataset.qid)) card.classList.remove("invalid");
+  }
+  // progress
+  const req = activeQuestions().filter(q => !q.optional);
+  const done = req.filter(q => answered(q.id)).length;
+  document.getElementById("bar").style.width = (r ? Math.round(done / req.length * 100) : 0) + "%";
+}
+function answered(id) {
+  const v = value(id);
+  return Array.isArray(v) ? v.length > 0 : v !== "";
+}
+form.addEventListener("change", update);
+form.addEventListener("input", update);
+update();
+
+/* ---------- submit ---------- */
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const errBox = document.getElementById("form-error");
+  errBox.style.display = "none";
+
+  let firstBad = null;
+  activeQuestions().forEach(q => {
+    const card = document.getElementById("q-" + q.id);
+    const bad = !q.optional && !answered(q.id);
+    card.classList.toggle("invalid", bad);
+    if (bad && !firstBad) firstBad = card;
+  });
+  if (firstBad) { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if (document.getElementById("hp").value) return; // bot
+
+  const data = { respondent: role(), submitted_at: new Date().toISOString() };
+  activeQuestions().forEach(q => {
+    if (q.id === "respondent") return;
+    const v = value(q.id);
+    data[q.id] = Array.isArray(v) ? v.join(", ") : v;
+    if (q.follow) data[q.follow.id] = value(q.follow.id);
+  });
+
+  if (!ENDPOINT.startsWith("https://script.google.com/")) {
+    errBox.textContent = "Survey is not connected yet. Please try again later.";
+    errBox.style.display = "block";
+    return;
+  }
+  const btn = document.getElementById("submit-btn");
+  btn.disabled = true;
+  btn.textContent = "അയയ്ക്കുന്നു… · Sending…";
+  try {
+    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    document.getElementById("survey-wrap").style.display = "none";
+    document.getElementById("done").style.display = "block";
+    window.scrollTo(0, 0);
+    if (typeof gtag === "function") gtag("event", "survey_submit", { respondent: data.respondent });
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "സമർപ്പിക്കുക · Submit";
+    errBox.textContent = "ഇന്റർനെറ്റ് പ്രശ്നം. വീണ്ടും ശ്രമിക്കുക · Network problem, please try again.";
+    errBox.style.display = "block";
+  }
+});
+</script>
+</body>
+</html>
